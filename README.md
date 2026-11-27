@@ -149,54 +149,30 @@ Upload a real PCAP/CSV or select a synthetic attack scenario. Configure the LSTM
 
 > **Model training completes in under 30 seconds on CPU — no cloud, no GPU required.**
 
-The loss curve shows all three training objectives converging simultaneously:
-- State dynamics MSE
-- Infiltration risk BCE  
-- MITRE stage CrossEntropy
+![Training & Ingestion Panel](public/screenshots/01_training.png)
+
+The loss curve shows all three training objectives converging simultaneously: state dynamics MSE, infiltration risk BCE, and MITRE stage CrossEntropy.
 
 ---
 
 ### K-Step Forecast Timeline
-The timeline chart splits into two zones at the current moment `Tₙ`:
+The timeline chart splits into two zones at the current moment `Tₙ`. The blue line shows historical observed risk scores; the red dashed line is the World Model's K-step forward projection, with threat bands overlaid.
 
-- **Blue line (left):** historical observed traffic with computed risk scores
-- **Red dashed line (right):** World Model's K-step forward projection
-
-Threat bands overlay the chart — Low / Elevated / Severe — with the forecast breach point highlighted.
-
-```
-Risk  │                              ·····●
-1.0   │                          ····
-0.8   │──────────────────────────  ← Severe Breach Zone
-0.6   │             ___/‾‾‾──────  ← Elevated Zone  
-0.4   │  ___/‾‾‾──/
-0.2   │─/
-0.0   └────────────────────────────────────────► Time
-           Observed →    Tₙ    ← Forecast
-```
+![Forecast Timeline](public/screenshots/02_forecast.png)
 
 ---
 
-### Explainability — Feature Attribution
+### Explainability — Feature Attribution & MITRE Mapping
 
-Gradient-based saliency shows which of the 10 telemetry features drove each prediction:
+Gradient-based saliency shows which of the 10 telemetry features drove each prediction, alongside the MITRE ATT&CK technique and tactic mapped to the current killchain stage.
 
-```
-bytes_per_flow  ████████████████████  38.2%
-tcp_syn_count   ██████████████        26.1%
-iat_ms          ████████              16.4%
-ttl_variance    █████                 11.3%
-tcp_window_size ██                     5.1%
-...
-```
-
-Each prediction also displays its MITRE ATT&CK stage mapping with the supporting technique ID.
+![Explainability Panel](public/screenshots/03_explainability.png)
 
 ---
 
 ### Benchmark — World Model vs. Static Baseline
 
-Comparison against a Logistic Regression classifier trained on the same data:
+![Benchmark Panel](public/screenshots/04_benchmark.png)
 
 | Metric | Static Baseline (LR) | World Model (LSTM) |
 |---|---|---|
@@ -207,6 +183,14 @@ Comparison against a Logistic Regression classifier trained on the same data:
 | Warning Lead Time | 0 steps | **+K steps ahead** |
 
 The FPR drop from ~24% → ~4% is the core value proposition: fewer overnight SOC pages on benign backup traffic, more signal on real intrusions.
+
+---
+
+### Upload Dataset — PCAP / CSV Ingestion
+
+Upload real network captures and the parser auto-maps to the 10-feature telemetry state vector, with live frame preview.
+
+![Upload Dataset Panel](public/screenshots/05_upload.png)
 
 ---
 
