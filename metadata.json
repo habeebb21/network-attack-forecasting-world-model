@@ -1,0 +1,8 @@
+{
+  "name": "Network Attack Forecasting World Model",
+  "description": "AI-powered network intrusion forecasting using a World Model sequence engine — learns state-transition dynamics P(S_{t+1}|S_t) on raw network telemetry and performs K-step autoregressive rollout to predict MITRE ATT&CK killchain stages before they complete.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
